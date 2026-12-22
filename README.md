@@ -1,7 +1,7 @@
 # SL-avgångstavla
 
 ## Vad gör programmet?
-Programmet hämtar data från SL:s API för Slussen och visar transportmedel,
+Programmet hämtar data från SL:s API för den hållplats du väljer (med dess siteId) och visar transportmedel,
 linje, destination och tid. Det är samma sorts information som på avgångsskyltarna.
 
 ## Vad behövs för att köra det?
@@ -10,7 +10,7 @@ linje, destination och tid. Det är samma sorts information som på avgångsskyl
 - Internet
 
 ## Hur fungerar det?
-1. Adressen till SL:s API sparas i `String url`.
+1. `Scanner` läser in det siteId du skriver, och det sätts in i adressen `url`.
 2. `HttpClient` sköter kommunikationen mellan Java och SL.
 3. `HttpRequest` är förfrågan, alltså vad vi vill hämta.
 4. `client.send(...)` skickar förfrågan och väntar på svaret.
