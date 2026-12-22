@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Scanner;
 import com.google.gson.Gson;
 
+
 public class Sl {
 
     public static void main(String[] args) throws Exception {
@@ -37,8 +38,9 @@ public class Sl {
         int siteId = 0; // 0 betyder "inte hittad än"
 
         for (Site s : sites) {
-            if (s.name().equalsIgnoreCase(name)) {
+            if (s.name().toLowerCase().contains(name.toLowerCase())) {
                 siteId = s.id();
+                System.out.println(s.name());   // hållplatsens namn
                 break; // sluta leta, vi har hittat en.
             }
         }
