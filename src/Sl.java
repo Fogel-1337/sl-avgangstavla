@@ -20,6 +20,11 @@ public class Sl {
         try (Scanner scanner = new Scanner(System.in)) {
             String name = scanner.nextLine();
 
+            if (name.isBlank()) {
+                System.out.println("Du angav ingen hållplats");
+                return;
+            }
+
             // skapar klienten som sköter kommunikationen över nätverket
             HttpClient client = HttpClient.newHttpClient();
 
