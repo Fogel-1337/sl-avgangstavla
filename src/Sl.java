@@ -4,6 +4,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import com.google.gson.Gson;
@@ -34,20 +35,29 @@ public class Sl {
 
         Site[] sites = gson.fromJson(sitesResponse.body(), Site[].class);
 
+        // Samlar alla hållplatser som matchar sökningen
+        List<Site> matches = new ArrayList<>();
 
-        int siteId = 0; // 0 betyder "inte hittad än"
 
         for (Site s : sites) {
             if (s.name().toLowerCase().contains(name.toLowerCase())) {
-                siteId = s.id();
-                System.out.println(s.name());   // hållplatsens namn
-                break; // sluta leta, vi har hittat en.
+                matches.add(s);      // lägg hållplatsen i listan
             }
         }
-        if(siteId == 0) {
+        for (int i = 0; i < matches.size(); i++) {
+
+            System.out.println((i + 1) + ". " + matches.get(i).name());
+        }
+        if(matches.isEmpty()) {
             System.out.println("Hållplatsen hittades inte");
             return;
         }
+
+        // Listan räknar från 0, men användaren ser nummer från 1
+        System.out.print("Välj nummer: ");
+        int choice = Integer.parseInt(scanner.nextLine());
+
+        int siteId = matches.get(choice - 1).id();
 
         // SL:s API för avgångar. siteId kommer från hållplatsen som hittades ovanför.
         String url = "https://transport.integration.sl.se/v1/sites/" + siteId + "/departures";
@@ -77,8 +87,6 @@ public class Sl {
 
             System.out.println( d.line().transport_mode() + " " + d.line().designation() + " " + d.destination() + " " + clock);
         }
-
-
     }
 }
 // Beskriver hur datan från SL ser ut, så att Gson kan fylla i den
