@@ -5,12 +5,20 @@ import java.net.http.HttpResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Scanner;
 import com.google.gson.Gson;
 
 public class Sl {
+
     public static void main(String[] args) throws Exception {
-        // SL:s API för avgångar. 9192 är hållplatsen Slussen
-        String url = "https://transport.integration.sl.se/v1/sites/9192/departures";
+        System.out.print("Skriv hållplatsens id: ");
+
+        // SL:s API för avgångar. siteId är den del du väljer och kan vara vilken hållplats som helst.
+        Scanner scanner = new Scanner(System.in);
+        String siteId = scanner.nextLine();
+
+        // SL:s API för avgångar. "siteId" är den delen du väljer och kan var vilke station som helst.
+        String url = "https://transport.integration.sl.se/v1/sites/" + siteId + "/departures";
 
         // skapar klienten som sköter kommunikationen över nätverket
         HttpClient client = HttpClient.newHttpClient();
