@@ -11,17 +11,44 @@ import com.google.gson.Gson;
 public class Sl {
 
     public static void main(String[] args) throws Exception {
-        System.out.print("Skriv hållplatsens id: ");
+        System.out.print("Skriv hållplatsens namn: ");
 
-        // SL:s API för avgångar. siteId är den del du väljer och kan vara vilken hållplats som helst.
+        // Scanner tar emot det användaren skriver, så att man kan välja vilken data man vill ha.
         Scanner scanner = new Scanner(System.in);
-        String siteId = scanner.nextLine();
-
-        // SL:s API för avgångar. "siteId" är den delen du väljer och kan var vilke station som helst.
-        String url = "https://transport.integration.sl.se/v1/sites/" + siteId + "/departures";
+        String name = scanner.nextLine();
 
         // skapar klienten som sköter kommunikationen över nätverket
         HttpClient client = HttpClient.newHttpClient();
+
+
+        // SL:s API för stationer.
+        String sitesUrl = "https://transport.integration.sl.se/v1/sites";
+        HttpRequest sitesRequest = HttpRequest.newBuilder()
+                .uri(URI.create(sitesUrl))
+                .build();
+        HttpResponse<String> sitesResponse =
+                client.send(sitesRequest, HttpResponse.BodyHandlers.ofString());
+
+        Gson gson = new Gson();
+
+        Site[] sites = gson.fromJson(sitesResponse.body(), Site[].class);
+
+
+        int siteId = 0; // 0 betyder "inte hittad än"
+
+        for (Site s : sites) {
+            if (s.name().equalsIgnoreCase(name)) {
+                siteId = s.id();
+                break; // sluta leta, vi har hittat en.
+            }
+        }
+        if(siteId == 0) {
+            System.out.println("Hållplatsen hittades inte");
+            return;
+        }
+
+        // SL:s API för avgångar. siteId kommer från hållplatsen som hittades ovanför.
+        String url = "https://transport.integration.sl.se/v1/sites/" + siteId + "/departures";
 
         // Startar en "byggare" där vi bestämmer vad som skickas
         HttpRequest request = HttpRequest.newBuilder()
@@ -33,11 +60,8 @@ public class Sl {
         HttpResponse<String> response =
                 client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        System.out.println(response.statusCode());               // statuskoden
-
 
         // Raden omvandlar JSON-texten från servern till ett vanligt Javaobjekt med hjälp av Gson
-        Gson gson = new Gson();
         DeparturesResponse data =
                 gson.fromJson(response.body(), DeparturesResponse.class);
 
@@ -63,6 +87,9 @@ record Line(String designation, String transport_mode) {
 
 }
 record DeparturesResponse(List<Departure> departures) {
+
+}
+record Site(String name, int id) {
 
 }
 
