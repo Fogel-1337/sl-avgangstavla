@@ -2,7 +2,7 @@
 
 ## Vad gör programmet?
 Programmet hämtar avgångar från SL:s API för den hållplats du skriver namnet på, och visar transportmedel,
-
+linje, destination och tid. Det är samma sorts information som på avgångsskyltarna.
 ## Vad behövs för att köra det?
 - Java 16 eller nyare (jag använde Java 27)
 - Biblioteket Gson 2.13.2
@@ -13,10 +13,9 @@ Programmet hämtar avgångar från SL:s API för den hållplats du skriver namne
 2. `HttpClient` sköter kommunikationen mellan Java och SL.
 3. `HttpRequest` är förfrågan, alltså vad vi vill hämta.
 4. `client.send(...)` skickar förfrågan och väntar på svaret.
-5. `response.statusCode()` visar om det gick bra (200).
-6. Gson gör om JSON-texten till Java-objekt, så att Java kan arbeta med datan.
-7. `DateTimeFormatter` bestämmer att tiden visas som timmar och minuter.
-8. En loop skriver ut varje avgång, till exempel `BUS 401 Älta 13:56`.
+5. Gson gör om JSON-texten till Java-objekt, så att Java kan arbeta med datan.
+6. `DateTimeFormatter` bestämmer att tiden visas som timmar och minuter.
+7. En loop skriver ut varje avgång, till exempel `BUS 401 Älta 13:56`.
    `d` är den avgång som loopen är på just nu.
 
 Längst ner finns records som beskriver hur datan ser ut.
