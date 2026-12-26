@@ -16,23 +16,23 @@ public class Sl {
         // Scanner tar emot det användaren skriver, så att man kan välja vilken data man vill ha.
         try (Scanner scanner = new Scanner(System.in)) {
 
-                // skapar klienten som sköter kommunikationen över nätverket
-                HttpClient client = HttpClient.newHttpClient();
+            // skapar klienten som sköter kommunikationen över nätverket
+            HttpClient client = HttpClient.newHttpClient();
 
-                // SL:s API för stationer.
-                String sitesUrl = "https://transport.integration.sl.se/v1/sites";
-                HttpRequest sitesRequest = HttpRequest.newBuilder()
-                        .uri(URI.create(sitesUrl))
-                        .build();
-                HttpResponse<String> sitesResponse =
-                        client.send(sitesRequest, HttpResponse.BodyHandlers.ofString());
+            // SL:s API för stationer.
+            String sitesUrl = "https://transport.integration.sl.se/v1/sites";
+            HttpRequest sitesRequest = HttpRequest.newBuilder()
+                    .uri(URI.create(sitesUrl))
+                    .build();
+            HttpResponse<String> sitesResponse =
+                    client.send(sitesRequest, HttpResponse.BodyHandlers.ofString());
 
 
-                Gson gson = new Gson();
+            Gson gson = new Gson();
 
-                Site[] sites = gson.fromJson(sitesResponse.body(), Site[].class);
+            Site[] sites = gson.fromJson(sitesResponse.body(), Site[].class);
 
-                // Upprepar programmet
+            // Upprepar programmet
             while (true) {
 
                 System.out.print("Skriv hållplatsens namn (tom rad avslutar): ");
@@ -62,20 +62,23 @@ public class Sl {
                     System.out.println((i + 1) + ". " + matches.get(i).name());
                 }
 
-                // Listan räknar från 0, men användaren ser nummer från 1
-                System.out.print("Välj nummer: ");
-
                 int choice;
-                try {
-                    choice = Integer.parseInt(scanner.nextLine());
-                } catch (NumberFormatException e) {
-                    System.out.println("Du måste ange en siffra");
-                    continue;
-                }
 
-                if (choice < 1 || choice > matches.size()) {
-                    System.out.println("Det numret finns inte");
-                    continue;
+                // loop som får dig att stanna i välj nummer tills du valt ett riktigt nummer.
+                while (true) {
+                    // Listan räknar från 0, men användaren ser nummer från 1
+                    System.out.print("Välj nummer: ");
+                    try {
+                        choice = Integer.parseInt(scanner.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Du måste ange en siffra");
+                        continue;
+                    }
+                    if (choice < 1 || choice > matches.size()) {
+                        System.out.println("Det numret finns inte");
+                        continue;
+                    }
+                    break;
                 }
 
                 int siteId = matches.get(choice - 1).id();
