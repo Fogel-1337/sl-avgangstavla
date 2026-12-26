@@ -15,7 +15,7 @@ med transportmedel, linje, destination och tid. Datan kommer från SL:s API.
 3. Gson gör om JSON-texten till Java-objekt.
 4. En loop samlar alla hållplatser vars namn innehåller din sökning.
 5. Du väljer ett nummer, och programmet hämtar avgångarna för den hållplatsen.
-6. `DateTimeFormatter` visar tiden som timmar och minuter.
+6. Programmet visar SL:s egen display-text för när avgången går.
 
 ## Vad har jag lärt mig?
 - Ett API är som en brygga som gör att program kan prata med varandra.
