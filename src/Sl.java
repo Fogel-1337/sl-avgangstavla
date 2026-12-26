@@ -103,7 +103,8 @@ public class Sl {
             // Koden loopar igenom alla avgångar och skriver ut dem i ett läsbart format i konsolen. (bus 401 Älta 9 min)
             for (Departure d : data.departures()) {
 
-                System.out.println(d.line().transport_mode() + " " + d.line().designation() + " " + d.destination() + " " + d.display());
+                System.out.printf("%-6s %-5s %-25s %s%n",
+                        d.line().transport_mode(), d.line().designation(), d.destination(), d.display() );
             }
         }
     }
